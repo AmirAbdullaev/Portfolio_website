@@ -28,13 +28,13 @@ export const PORTRAIT = '/assets/amir-portrait-v2.webp'
 export const PROJECTS: Project[] = [
   {
     title: 'Warehouse Management System',
-    short: 'Warehouse Management System',
+    short: 'Hyundai Plant Warehouse System',
     tags: 'Portable Data Terminal · Desktop',
     image: '/assets/project-wms-3.webp',
     position: 'center top',   // the whole terminal, top of its screen included
     href: '/?project=wms',
     devices: ['Handheld terminal', 'Desktop'],
-    summary: 'Handheld terminals and a desktop system that took a car plant’s warehouse off paper.',
+    summary: 'Handheld terminals and a desktop system that took the Hyundai Trans Kazakhstan car plant’s warehouse off paper.',
   },
   {
     title: 'Vlife — Customer Loyalty Program',

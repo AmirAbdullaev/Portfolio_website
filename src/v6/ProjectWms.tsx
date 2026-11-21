@@ -331,7 +331,7 @@ export default function ProjectWms() {
   return (
     <CasePage>
       <CaseHero
-        lines={['Warehouse', 'Management', 'System']}
+        lines={['Hyundai Plant', 'Warehouse', 'System']}
         image="/assets/hyundai-plant-hq.webp"
         label="The Hyundai Trans Kazakhstan plant"
         facts={[

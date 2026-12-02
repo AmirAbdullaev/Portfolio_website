@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     position: 'center top',   // the whole terminal, top of its screen included
     href: '/?project=wms',
     devices: ['Handheld terminal', 'Desktop'],
-    summary: 'Full digitisation of the Hyundai Trans Kazakhstan car plant — one connected system from the warehouse to the production line, on handheld terminals and desktop.',
+    summary: 'Hyundai Trans Kazakhstan: the whole car plant in one system, from warehouse to production line.',
   },
   {
     title: 'Vlife — Customer Loyalty Program',

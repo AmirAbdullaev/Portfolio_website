@@ -441,11 +441,12 @@
   /* Figures: wide shots and the text tile take the full width; phone screens go two to a row. */
   .cs-body > .cs-fig.is-center { grid-column: 1 / -1; }
   .cs-shots__row > .is-7, .cs-shots__row > .is-5, .cs-shots__note{ grid-column: 1 / -1; }
-  .cs-shots__row > .is-5 .cs-fig__frame { aspect-ratio: 1400 / 1478; }
+  /* The shape comes from the aspect ratio alone: a tall frame's min-height would widen it past a narrow phone. */
+  .cs-shots__row > .is-5 .cs-fig__frame { aspect-ratio: 1400 / 1478; min-height: 0; }
   .cs-shots__row > .is-3 { grid-column: span 6; }
   /* Stacked items start a new pair of grid rows; restore the block spacing above them. */
-  .cs-shots__row > .is-5, .cs-shots__note { margin-top: calc(var(--block) - 12px); }
-  .cs-shots__note { grid-row: 3; }
+  .cs-shots__row > .is-5 { margin-top: calc(var(--block) - 12px); }
+  .cs-shots__note { grid-row: 1 / span 2; }   /* alone in its row: no empty rows above or below it */
   /* Station screens stack full width. */
   .cs-shots__row > .is-6 { grid-column: 1 / -1; }
   .cs-shots__row > .is-6 + .is-6 { margin-top: calc(var(--block) - 12px); }

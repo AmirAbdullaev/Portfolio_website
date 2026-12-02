@@ -114,10 +114,10 @@ body { background: var(--bg); background-image: none; font-family: 'Geist', syst
 }
 .panel__avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--surface) 50% 18% / cover no-repeat; }
 .panel__who { display: flex; flex-direction: column; line-height: 1.35; white-space: nowrap; }
-/* Four contacts beside the name on a phone: slightly smaller buttons, so the name stays on one line. */
+/* On a phone too narrow for the name and four contacts side by side, the contacts move to a line of their own
+   (full-size buttons, easy to tap) instead of squeezing the name. */
 @media (max-width: 480px) {
-  .social { gap: 6px; }
-  .social__btn { width: 36px; height: 36px; }
+  .panel__head { flex-wrap: wrap; row-gap: 20px; }
 }
 .panel__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .panel__hello { max-width: 17ch; text-wrap: balance; }   /* same break on every page: h1 at home, p elsewhere */
@@ -338,8 +338,8 @@ body { background: var(--bg); background-image: none; font-family: 'Geist', syst
 /* The arrow follows the last word of the name, also when the name wraps. */
 .v5.v6 .card__name { display: block; }
 .v5.v6 .card__arrow { display: inline-block; margin-left: 8px; vertical-align: -0.12em; }
-.v5.v6 .card__summary { margin-top: 6px; max-width: 48ch; }
-.v5.v6 .card__meta { margin-top: 14px; }
+.v5.v6 .card__summary { margin-top: 6px; }   /* the card is narrow enough: the line runs its full width */
+.v5.v6 .card__meta { margin-top: auto; padding-top: 14px; }   /* devices sit at the bottom, whatever the summary's length */
 .v5.v6 .cards { gap: var(--col-gap); }
 
 /* A group's heading sits close to its cards (and far from the group above): title, its line, then the cards. */
@@ -350,6 +350,14 @@ body { background: var(--bg); background-image: none; font-family: 'Geist', syst
 /* Tab counts sit on the label's baseline. */
 .v5.v6 .seg__btn { align-items: baseline; padding-top: 0; padding-bottom: 0; line-height: 38px; }
 .v5.v6 .seg__count { line-height: inherit; }
+/* A label never breaks; on the narrowest phones the tabs get a little tighter, so all three fit on one line. */
+.v5.v6 .seg__btn { white-space: nowrap; }
+@media (max-width: 400px) {
+  .v5.v6 .seg__btn { padding-left: 12px; padding-right: 12px; gap: 6px; }
+}
+@media (max-width: 340px) {
+  .v5.v6 .seg__btn { padding-left: 10px; padding-right: 10px; }
+}
 
 /* ---------------- Narrow screens ---------------- */
 
@@ -394,6 +402,14 @@ body { background: var(--bg); background-image: none; font-family: 'Geist', syst
   background: linear-gradient(#d6d6d2, #b4b4b0); border-radius: 2px 2px 8px 8px;
 }
 .v5.v6 .cs-monitor figcaption { color: var(--ink-2); max-width: 60ch; text-wrap: pretty; }
+
+/* WMS "In use": photos of the live app, four in a row in one 9:16 shape (cropped to the middle, where the screen
+   is), two by two on a phone. A click opens the whole, uncropped photo in the lightbox. */
+.v5.v6 .cs-live { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
+.v5.v6 .cs-live__photo { aspect-ratio: 9 / 16; border-radius: var(--radius); }
+@container page (max-width: 640px) {
+  .v5.v6 .cs-live { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* WMS backbone flow, top to bottom: a numbered step per row with its drawing in a small grey square, the squares
    joined by a thin line. Replaces the row of five tiles, which got too narrow in the content column. */
@@ -468,18 +484,32 @@ body { background: var(--bg); background-image: none; font-family: 'Geist', syst
 .text-link[aria-current='page'] { color: var(--ink-3); text-decoration-color: transparent; }
 .text-link > svg { display: inline-block; margin-left: 4px; vertical-align: -0.1em; }
 
+/* On a touchscreen the small controls get a larger, invisible hit area (about 44px), so nothing changes on screen:
+   standalone text links, the filter tabs and the contact buttons. Links inside running text keep theirs. */
+@media (pointer: coarse) {
+  :is(.cs-links, .panel__label-row, .exp__cases) .text-link, .v5.v6 .seg__btn { position: relative; }
+  :is(.cs-links, .panel__label-row) .text-link::before { content: ''; position: absolute; inset: -12px -6px; }
+  .exp__cases .text-link::before { content: ''; position: absolute; inset: -8px -6px; }   /* rows only 6px apart */
+  .v5.v6 .seg__btn::before { content: ''; position: absolute; inset: -4px 0; }
+  .social__btn::before { content: ''; position: absolute; inset: -2px; }
+}
+
 /* Lightbox: pictures and composed plates (a device with its labels, a monitor) open large on click; things inside
    links keep going where they lead. A plate is a styled copy scaled up by --fit; a photo opens as the whole picture. */
 .app__main :is(.stack__frame, .cs-monitor__plate, .cs-fig__frame, .cs-photo, .media) { cursor: zoom-in; }
 .app__main a :is(.media, img) { cursor: pointer; }
 .lightbox {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: clamp(16px, 4vw, 56px);
+  --lb-pad: clamp(16px, 4vw, 56px);
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--lb-pad);
   background: rgba(12, 12, 13, 0.86); cursor: zoom-out; overflow: hidden;
   opacity: 0; transition: opacity 300ms var(--ease);
 }
 .lightbox.is-on { opacity: 1; }
+/* Limits come from the window itself: a % max-height against the auto-sized grid cell is ignored, and tall photos
+   then opened at full height, below the fold, with scrolling blocked. */
 .lightbox__picture {
-  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px;
+  max-width: calc(100vw - 2 * var(--lb-pad)); max-height: calc(100dvh - 2 * var(--lb-pad));
+  width: auto; height: auto; object-fit: contain; border-radius: 12px;
   transform: scale(0.96); transition: transform 400ms var(--ease);
 }
 .lightbox.is-on .lightbox__picture { transform: none; }

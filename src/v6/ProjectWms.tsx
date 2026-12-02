@@ -101,6 +101,14 @@ const MONITORS: DeskShot[] = [
   { src: '/assets/wms-desk-picking-people.webp', width: 1920, height: 1080, alt: 'Picking by employee: tasks, replenishments and deliveries, median time and share within the target', caption: 'Picking by employee: tasks, median time and share within the target' },
 ]
 
+/** Photos of the live app on the plant's terminals, in the order of the warehouse flow. */
+const LIVE = [
+  { src: '/assets/wms-live-signin.webp', alt: 'Sign-in on a terminal in hand: the email step, with an authorisation error, no connection to the server, and a Try again button' },
+  { src: '/assets/wms-live-unloading.webp', alt: 'Container unloading on a terminal: three containers marked Done, each with its number of cases and time' },
+  { src: '/assets/wms-live-seats.webp', alt: 'Seat unloading in hand: two scanned seats and an error, more seats than the 1C transfers expect, with a Try again button' },
+  { src: '/assets/wms-live-kit.webp', alt: 'Kit picking: a list of seat kits to choose from, each with how many are available' },
+]
+
 /** The backbone flow that went live first, in order. */
 const BACKBONE: { title: string; art: StepArt }[] = [
   { title: 'Unload the container', art: 'container' },
@@ -385,6 +393,16 @@ export default function ProjectWms() {
       <Chapter title="Validation" wide intro="Rolled out in stages rather than all at once. First the backbone flow:">
         <Flow steps={BACKBONE} />
         <Text>We ran it, fixed it, and only then added the rest. The old system stayed available the whole time so nothing on the plant could come to a stop.</Text>
+      </Chapter>
+
+      <Chapter title="In use" wide intro="The app at work on the plant’s terminals.">
+        <div className="cs-live">
+          {LIVE.map((p, i) => (
+            <figure key={p.src} className="cs-live__item" {...reveal(i * 80)}>
+              <Media className="cs-live__photo" image={p.src} label={p.alt} />
+            </figure>
+          ))}
+        </div>
       </Chapter>
 
       <Chapter title="Results" intro="The backbone flow runs on part of the warehouse; the rest follows in stages.">
